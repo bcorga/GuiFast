@@ -1,4 +1,5 @@
 import os
+import time
 from flask import Flask, request, jsonify
 from flask_cors import CORS
 from openai import OpenAI
@@ -101,6 +102,53 @@ def generate():
         return jsonify({"error": "Prompt demasiado corto"}), 400
 
     estructura_prompt_header = f"[estilo: {estilo}][tono: {tono}]\n[TÍTULO] {prompt}\n"
+
+        # =========================================================================
+    # INICIO BLOQUE DE PRUEBA (Borrar este bloque cuando termines la demo)
+    # =========================================================================
+    time.sleep(2)  # Pausa de 2 segundos para simular el tiempo de generación de la IA
+    guion_prueba = """**Título: Conoce los 4 Tipos de Agarre en el Pole Dance**
+
+**INT. ESTUDIO DE POLE DANCE - DÍA**
+
+La luz natural entra por un amplio ventanal que da hacia edificios urbanos. En un salón con piso de madera, espejos de pared completa y dos barras metálicas verticales, dos instructoras vestidas con conjuntos deportivos de dos piezas en tonos tierra se encuentran de pie junto a una de las barras, sosteniendo un pequeño micrófono inalámbrico. Sobre la imagen aparece el texto: "Conoce los 4 TIPOS DE AGARRE en el Pole Dance".
+
+**INSTRUCTORA 1 (DERECHA)**
+(sonriente, mirando a cámara mientras sostiene el micrófono)
+¿Sabías que en pole dance tenemos diferentes tipos de agarre?
+
+**INSTRUCTORA 2 (IZQUIERDA)**
+(toma el micrófono, con entusiasmo y cercanía)
+Y hoy te vamos a enseñar cuatro de ellos que debes saber.
+
+**CORTAR A: PRIMER PLANO - BARRA DE POLE DANCE**
+Comienza música electrónica con ritmo marcado. La cámara enfoca de cerca las manos sujetando la barra vertical de metal. En pantalla aparece el texto: "Basic Grip".
+
+**PLANO GENERAL - ESTUDIO DE POLE DANCE**
+Una alumna vestida con conjunto deportivo negro realiza un giro alrededor de la barra utilizando el agarre básico con ambas manos y enganchando una pierna.
+
+**CORTAR A: PRIMER PLANO - MANOS EN LA BARRA**
+La cámara muestra el detalle de las manos colocando una palma en forma de copa invertida sobre la barra. En pantalla aparece el texto: "Cup Grip".
+
+**PLANO MEDIO - INSTRUCTORA 1 EN INVERSIÓN**
+La instructora de conjunto verde olivo ejecuta una inversión sosteniendo todo su peso con el Cup Grip mientras abre las piernas en un split aéreo.
+
+**CORTAR A: PLANO MEDIO - INSTRUCTORA 2 INVERTIDA**
+La instructora de conjunto marrón se encuentra boca abajo en la barra, mostrando la rotación de su brazo superior. En pantalla aparece el texto: "Twisted Grip". La cámara abre el plano para mostrar la figura invertida completa con las piernas extendidas en el aire.
+
+**CORTAR A: PRIMER PLANO - BRAZO Y CODO EN LA BARRA**
+La cámara enfoca a la instructora de conjunto verde olivo enganchando el pliegue de su codo alrededor de la barra mientras su mano contraria sujeta más arriba. En pantalla aparece el texto: "Elbow Grip".
+
+**PLANO GENERAL - ESTUDIO DE POLE DANCE**
+La cámara se aleja para mostrar la figura final suspendida en el aire: la instructora mantiene el equilibrio apoyada en su codo, con una mano sobre su cadera y las piernas extendidas hacia los lados mientras la música se desvanece."""
+
+    return jsonify({
+        "generated_text": estructura_prompt_header + "\n" + guion_prueba
+    })
+    # =========================================================================
+    # FIN BLOQUE DE PRUEBA
+    # =========================================================================
+    
     
     try:
         if GENERATOR_MODE == 'LOCAL':
