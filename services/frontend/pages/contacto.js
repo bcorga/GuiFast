@@ -35,7 +35,7 @@ export default function Contacto() {
     <Layout>
       <div className="max-w-3xl mx-auto p-6 bg-white rounded shadow">
         <h1 className="text-2xl font-bold mb-4">Contacto</h1>
-        <p className="mb-4">Puedes escribirnos a contacto@plataforma.com o llamarnos al +51 999 999 999. Horario de atención: Lun-Vie, 9am - 6pm.</p>
+        <p className="mb-4">Puedes escribirnos a contacto@guifast.com o llamarnos al +51 919 533 374. Horario de atención: Lun-Vie, 9am - 6pm.</p>
 
         <form onSubmit={handleSubmit} className="space-y-4">
           <input
