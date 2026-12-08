@@ -16,15 +16,14 @@ export default function Products() {
     {
       name: "Paquete Inicial",
       description: "Ideal para creadores que comienzan y necesitan un flujo de trabajo asistido básico.",
-      price: 10,
+      price: 5,
       buttonLabel: "Seleccionar Inicial",
       isPopular: false,
       features: [
         "100 Guiones/mes",
         "Tono y estilo básico",
         "Descarga en TXT y PDF",
-        "1 Usuario activo",
-        "Soporte por email (24h)"
+        "1 Usuario activo"
       ],
       // 3. Detalles adicionales para el modal
       details: "El Paquete Inicial está limitado a un volumen mensual y ofrece las funciones principales de generación de guiones con IA. Ideal para probar la plataforma y gestionar proyectos personales.",
@@ -32,30 +31,28 @@ export default function Products() {
     {
       name: "Paquete Extra",
       description: "Perfecto para usuarios frecuentes, pequeños equipos o proyectos con alta demanda.",
-      price: 30,
+      price: 10,
       buttonLabel: "Seleccionar Paquete Extra",
       isPopular: true,
       features: [
-        "Ilimitado Guiones/mes",
+        "300 Guiones/mes",
         "Tono y estilo avanzado (custom)",
         "Descarga en DOC, PDF y TXT",
-        "3 Usuarios activos",
-        "Soporte prioritario (1h)"
+        "3 Usuarios activos"
       ],
       details: "El Paquete Extra ofrece uso ilimitado y acceso a la personalización de tonos. Es la mejor opción para equipos que necesitan un alto rendimiento y soporte rápido.",
     },
     {
       name: "Paquete Premium",
       description: "Lo mejor para equipos y profesionales con necesidades de integración y volumen masivo.",
-      price: 50,
+      price: 20,
       buttonLabel: "Seleccionar Paquete Premium",
       isPopular: false,
       features: [
-        "Ilimitado Guiones/mes",
+        "500 Guiones/mes",
         "Tono y estilo avanzado (custom)",
         "Descarga en DOC, PDF y TXT",
-        "5 Usuarios activos",
-        "Soporte 24/7 y chat directo"
+        "5 Usuarios activos"
       ],
       details: "El Paquete Premium incluye todas las funcionalidades del Extra, además de un mayor número de usuarios activos y el nivel más alto de soporte disponible (24/7).",
     },
