@@ -61,6 +61,21 @@ const allFaqs = [
 ];
 
 export default function FAQ() {
+    // Función para convertir **negritas** y `código` en elementos de React
+    const formatAnswer = (text) => {
+      // Divide el texto capturando **...** o `...`
+      const parts = text.split(/(\*\*.*?\*\*|`.*?`)/g);
+      
+      return parts.map((part, index) => {
+        if (part.startsWith('**') && part.endsWith('**')) {
+          return <strong key={index} className="font-semibold text-gray-900">{part.slice(2, -2)}</strong>;
+        }
+        if (part.startsWith('`') && part.endsWith('`')) {
+          return <code key={index} className="bg-gray-100 text-blue-600 px-1.5 py-0.5 rounded text-sm font-mono">{part.slice(1, -1)}</code>;
+        }
+        return part;
+      });
+    };
     // Estado para la funcionalidad de acordeón
     const [openIndex, setOpenIndex] = useState(null);
     // Estado para la búsqueda
@@ -142,8 +157,8 @@ export default function FAQ() {
 
                                                     {/* Respuesta (Desplegable) */}
                                                     {isOpen && (
-                                                        <div className="p-4 pt-0 border-t border-gray-200 bg-gray-50 text-gray-700 leading-relaxed">
-                                                            <p dangerouslySetInnerHTML={{ __html: faq.answer }} />
+                                                        <div className="p-4 pt-3 border-t border-gray-200 bg-gray-50 text-gray-700 leading-relaxed">
+                                                            <p>{formatAnswer(faq.answer)}</p>
                                                         </div>
                                                     )}
                                                 </li>
