@@ -16,7 +16,7 @@ export default function ScriptDetail() {
     const fetchScript = async () => {
       try {
         // Fetch the published script by its ID using your new backend endpoint
-        const response = await fetch(`http://localhost:5000/api/public/scripts/${id}`);
+        const response = await fetch(`thriving-love-production-4611.up.railway.app/api/public/scripts/${id}`);
         const data = await response.json();
 
         if (!response.ok) {
